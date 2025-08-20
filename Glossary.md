@@ -91,6 +91,11 @@ Now, this function will return the values `25, 35, 45...`. The value of `startFr
 # F
 # G
 # H
+## Hint
+See: [Text](https://github.com/poscard8/peritia/wiki/Glossary/_edit#text)
+A hint is a simplified form of a text. It can be written in 2 forms: String and JSON object.
+
+
 # I
 # J
 # K
@@ -187,6 +192,24 @@ Priority determines which skill is going to be placed when multiple skills are r
 }
 ```
 All the skills in Poscard's Skills have low priority, meaning that they can be overridden. If 2 skills have the same priority, the skill whose file is read first will be registered.
+***
+## Proportions
+Proportions are 2 dimensional planes used in texture rendering. They can represent size or offset. They are written as follows:
+
+```json
+{
+  "offset": "-4,4"
+}
+```
+The key can be different things, not just `"offset"`. `"-4,4"` represents the proportions here. Our x offset is `-4` and y offset is `4`. If the number(s) are positive, **do not** put `+` at the beginning. Here is another example:
+
+```json
+{
+  "size": "256,212"
+}
+```
+This represents a size of `256x212`. Pay attention to put `,` in the middle and not `x`.
+
 
 # Q
 # R
@@ -274,6 +297,15 @@ This would place the skill at the yellow spot.
 ![](https://github.com/poscard8/peritia/blob/main/images/skill_position_2.png)
 
 # T
+## Text
+Texts are used everywhere in Peritia and creators can create custom texts with JSON.
+[This website](https://misode.github.io/text-component/) by Misode allows you to create your own texts.
+After you create your text, you can copy the JSON object at the bottom-right corner and use it elsewhere. 
+
+`Text` option creates **untranslatable** texts while `Translate` option creates **translatable** texts.
+* Translatable: Translated into different languages as long as the translation is written on the language file. _(Item names, block names, etc.)_
+* Untranslatable: Not translated into different languages. _(Player names)_
+
 # U
 # V
 # W
