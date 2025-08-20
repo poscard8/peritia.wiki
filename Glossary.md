@@ -2,7 +2,7 @@
 ## At Function
 At functions define the levels/numbers something is at. They can return a single integer or multiple integers. They have 6 types:
 
-### Single
+**Single**
 
 This function returns a single integer and is written as shown:
 
@@ -13,7 +13,7 @@ This function returns a single integer and is written as shown:
 ```
 In this case, `17` is our at function. Note that this is an integer and **not** a string. If we define a reward here, that reward will only be available at level 17.
 
-### From
+**From**
 
 This function returns all the integers equal to or greater than our input integer. Written as follows:
 
@@ -24,7 +24,7 @@ This function returns all the integers equal to or greater than our input intege
 ```
 In this case, `"30->"` is our at function. If we define a reward here, that reward will be available at levels 30 or higher. So our input number is included.
 
-### To
+**To**
 
 This function returns all the integers equal to or less than our input integer. Written as follows:
 
@@ -35,7 +35,7 @@ This function returns all the integers equal to or less than our input integer. 
 ```
 In this case, `"->30"` is our at function. If we define a reward here, that reward will be available at levels 30 or lower. Our input number is included.
 
-### Range
+**Range**
 
 This function returns all the integers in a certain range.
 
@@ -46,7 +46,7 @@ This function returns all the integers in a certain range.
 ```
 If we define a reward here, that reward will be available between levels 20 and 40. 20 and 40 are included.
 
-### List
+**List**
 
 This function returns all the integers in a given list.
 
@@ -57,7 +57,7 @@ This function returns all the integers in a given list.
 ```
 All elements of the JSON array should be integers. This function works very similar to the single function, but has multiple numbers.
 
-### Periodic
+**Periodic**
 
 This function returns all the integers that can be written as `ax+b` where `a` is the period and `b` is the offset. Written as follows:
 
