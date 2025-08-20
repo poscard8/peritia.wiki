@@ -138,7 +138,7 @@ Hints are not used by themselves. An array of hints are used to make a descripti
 ```
 We have 3 hints inside of this JSON array. These are the result texts:
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/text_3.png" height="160" alt="">
+<img src="https://github.com/poscard8/peritia/blob/main/images/hints.png" height="160" alt="">
 
 `"hint.poscardsskills.village_chests"` had a translation in the `en_us.json` file, therefore it is translated. `"sneaky golem"` is not translated as it did not have a translation.
 
