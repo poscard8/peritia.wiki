@@ -86,6 +86,30 @@ Now, this function will return the values `25, 35, 45...`. The value of `startFr
 
 # B
 # C
+## Chest Luck
+Chest luck is an attribute that allows players to gain additional loot from loot chests _(shipwreck chests, village chests, etc.)_. It does not work on player-made chests.
+
+It works by providing bonus rolls depending on the attribute value. Suppose we have a Chest luck value of `n`. Let's write `n` as `100a+b` where `a` and `b` are integers and `0 ≤ b < 100`.
+
+Suppose `c = 100 - b`. Now we have a:
+* `c%` chance of getting `a` bonus rolls
+* `b%` chance of getting `a + 1` bonus rolls
+
+If our chest luck is `127`, then:
+* `n = 127`
+* `n = 100 * 1 + 27`
+* `a = 1, b = 27`
+* `c = 73`
+* `73%` chance of getting `1` bonus roll _(Total: **2** rolls)_
+* `27%` chance of getting `2` bonus rolls _(Total: **3** rolls)_
+
+This process is explained -in a simpler way- in the profile menu.
+
+Here is Chest Luck in action:
+
+<img src="https://github.com/poscard8/peritia/blob/main/images/chest_luck.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/main/images/chest_luck_2.png" width="400" alt="">
+
 # D
 # E
 # F
@@ -349,12 +373,21 @@ Texts are used everywhere in Peritia and creators can create custom texts with J
 After you create your text, you can copy the JSON object at the bottom-right corner and use it elsewhere. 
 
 `Text` option creates **untranslatable** texts while `Translate` option creates **translatable** texts.
-* Translatable: Translated into different languages as long as the translation is written on the language file. _(Item names, block names, etc.)_
+* Translatable: Translated into different languages as long as the translation is written on the language file. _(Item names, Block names, etc.)_
 * Untranslatable: Not translated into different languages. _(Player names)_
 
 # U
 # V
 # W
+## Wisdom
+Wisdom is an attribute that makes players gain more skill XP. 
+
+Suppose we have a Wisdom value of `n`. Our skill multiplier will be `(100 + n)%` which is essentially `(100 + n) / 100` or `1 + (n / 100)`.
+Then suppose we gain `m` xp. The final value will be `m * (1 + (n / 100))` rounded.
+
+Suppose `n = 32` and `m = 20`. The calculated XP value will be `26.4`, which will be rounded to `26`. We will gain **26** XP.
+
+
 # X
 # Y
 # Z
