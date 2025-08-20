@@ -92,9 +92,55 @@ Now, this function will return the values `25, 35, 45...`. The value of `startFr
 # G
 # H
 ## Hint
-See: [Text](https://github.com/poscard8/peritia/wiki/Glossary/_edit#text)
-A hint is a simplified form of a text. It can be written in 2 forms: String and JSON object.
+See: [Text](https://github.com/poscard8/peritia/wiki/Glossary/#text)
 
+A hint is a simplified form of a text. It can be written in 2 forms: String and JSON object. A JSON object example is shown below.
+
+```json
+{
+  "hint": {
+    "text": "Hello",
+    "color": "gold",
+    "italic": true
+  }
+}
+```
+This is formatted just like a regular text and will return this text:
+
+<img src="https://github.com/poscard8/peritia/blob/main/images/text.png" height="80" alt="">
+
+Now, here's a string example:
+
+```json
+{
+  "hint": "this MIGHT be translated"
+}
+```
+This will result in a translatable and gray text with no additional formatting.
+
+<img src="https://github.com/poscard8/peritia/blob/main/images/text_2.png" height="80" alt="">
+
+### Multiple Hints
+Hints are not used by themselves. An array of hints are used to make a description. The formatting is as follows:
+
+```json
+{
+  "hints": [
+    "hint.poscardsskills.village_chests",
+    {
+      "text": "Hello",
+      "color": "red",
+      "bold": true
+    },
+    "sneaky golem"
+  ]
+}
+```
+We have 3 hints inside of this JSON array. These are the result texts:
+
+<img src="https://github.com/poscard8/peritia/blob/main/images/text_3.png" height="160" alt="">
+
+`"hint.poscardsskills.village_chests"` had a translation in the `en_us.json` file, therefore it is translated. `"sneaky golem"` is not translated as it did not have a translation.
 
 # I
 # J
@@ -120,7 +166,7 @@ Example usage:
 ```
 ***
 ## Level XP Function
-See: [Polynomial](https://github.com/poscard8/peritia/wiki/Glossary/_edit#polynomial)
+See: [Polynomial](https://github.com/poscard8/peritia/wiki/Glossary/#polynomial)
 
 This determines the amount of XP the player needs to level up the skill. It has 2 parameters: `polynomial` and `round`. An example is shown below:
 
@@ -184,7 +230,7 @@ To write a polynomial like `x^4 + x^2 + 1` where there isn't an element for each
 ```
 ***
 ## Priority
-Priority determines which skill is going to be placed when multiple skills are registered to the same [Skill Position](https://github.com/poscard8/peritia/wiki/Glossary/_edit#skill-position). It has 3 values: `"high"`, `"normal"` (default), and `"low"`. Example usage:
+Priority determines which skill is going to be placed when multiple skills are registered to the same [Skill Position](https://github.com/poscard8/peritia/wiki/Glossary/#skill-position). It has 3 values: `"high"`, `"normal"` (default), and `"low"`. Example usage:
 
 ```json
 {
