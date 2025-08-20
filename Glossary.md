@@ -106,6 +106,42 @@ Level layouts determine how the level/milestone buttons are placed on the skill 
 <img src="https://github.com/poscard8/peritia/blob/main/images/star_layout.png" width="400" alt="">
 <img src="https://github.com/poscard8/peritia/blob/main/images/line_layout.png" width="400" alt="">
 
+Example usage:
+
+```json
+{
+  "levelLayout": "star"
+}
+```
+***
+## Level XP Function
+See: [Polynomial](https://github.com/poscard8/peritia/wiki/Glossary/_edit#polynomial)
+
+This determines the amount of XP the player needs to level up the skill. It has 2 parameters: `polynomial` and `round`. An example is shown below:
+
+```json
+{
+  "levelXpFunction": {
+    "polynomial": [4, 7.5, 10],
+    "round": false
+  }
+}
+```
+`polynomial` calculates the base value. Our polynomial is `4x^2 + 7.5x + 10`. Suppose we are trying to level up to 13. For `x = 13`, the polynomial would have the value `783.5`. Since `round` is false, this value will be rounded to the closest integer, which is `784`. 
+
+Let's use the same function but with rounding:
+
+```json
+{
+  "levelXpFunction": {
+    "polynomial": [4, 7.5, 10],
+    "round": true
+  }
+}
+```
+Our base value is `783.5` as calculated before. `round` rounds this value to the multiples of `25, 50, 100, 250...` depending on how big it is. In this case, `783.5` will be rounded to `800`.
+
+ 
 # M
 # N
 # O
@@ -141,6 +177,16 @@ To write a polynomial like `x^4 + x^2 + 1` where there isn't an element for each
   "polynomial": [1, 0, 1, 0, 1]
 }
 ```
+***
+## Priority
+Priority determines which skill is going to be placed when multiple skills are registered to the same [Skill Position](https://github.com/poscard8/peritia/wiki/Glossary/_edit#skill-position). It has 3 values: `"high"`, `"normal"` (default), and `"low"`. Example usage:
+
+```json
+{
+  "priority": "low"
+}
+```
+All the skills in Poscard's Skills have low priority, meaning that they can be overridden. If 2 skills have the same priority, the skill whose file is read first will be registered.
 
 # Q
 # R
@@ -210,6 +256,22 @@ Highest, lowest, and median functions are **not** recommended for XP sources.
 }
 ```
 `/skill add SomePlayer lowest 2 level`
+***
+## Skill Position
+Skills are registered to a 9x3 grid. The axes are shown below. Green spots are occupied by Poscard's Skills.
+
+![](https://github.com/poscard8/peritia/blob/main/images/skill_position.png)
+
+Skill positions are written as strings.
+
+```json
+{
+  "position": "-1,1"
+}
+```
+This would place the skill at the yellow spot.
+
+![](https://github.com/poscard8/peritia/blob/main/images/skill_position_2.png)
 
 # T
 # U
