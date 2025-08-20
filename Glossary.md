@@ -69,7 +69,7 @@ This function returns all the integers that can be written as `ax+b` where `a` i
   }
 }
 ```
-Period can be any positive integer and offset can be any integer between `-(a-1) < b < a-1`. This function will return the integers `-5, 5, 15, 25, 35...`
+Period can be any positive integer and offset can be any integer between `-(a - 1) < b < a - 1`. This function will return the integers `-5, 5, 15, 25, 35...`
 
 However, we can add a `startFrom` option which acts as a lower boundary.
 
@@ -99,6 +99,38 @@ Now, this function will return the values `25, 35, 45...`. The value of `startFr
 # N
 # O
 # P
+## Polynomial
+Polynomials are used to determine how many XP the player needs to gain to level up their skills/legacy. They are written as JSON arrays.
+
+```json
+{
+  "polynomial": [3, -0.5]
+}
+```
+This polynomial is `3x - 0.5`. `3` and `-0.5` are the coefficients of this polynomial. Here are other examples:
+
+```json
+{
+  "polynomial": [-2.4, 11, 11, -5]
+}
+```
+This polynomial is `-2.4x^3 + 11x^2 + 11x - 5`.
+
+```json
+{
+  "polynomial": [5]
+}
+```
+This polynomial is `5`.
+
+To write a polynomial like `x^4 + x^2 + 1` where there isn't an element for each degree, rewrite the polynomial as `x^4 + 0x^3 + x^2 + 0x + 1` and write the coefficients.
+
+```json
+{
+  "polynomial": [1, 0, 1, 0, 1]
+}
+```
+
 # Q
 # R
 # S
