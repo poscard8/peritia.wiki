@@ -102,9 +102,9 @@ Level layouts determine how the level/milestone buttons are placed on the skill 
 * Star: Recommended for skills with max level **20-40.** Picking a max level value that is a multiple of 5 is ideal.
 * Line: Recommended for skills with max level **20 or lower.**
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/snake_layout.png" width="360" alt="">
-<img src="https://github.com/poscard8/peritia/blob/main/images/star_layout.png" width="360" alt="">
-<img src="https://github.com/poscard8/peritia/blob/main/images/line_layout.png" width="360" alt="">
+<img src="https://github.com/poscard8/peritia/blob/main/images/snake_layout.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/main/images/star_layout.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/main/images/line_layout.png" width="400" alt="">
 
 # M
 # N
