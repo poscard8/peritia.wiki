@@ -95,6 +95,17 @@ Now, this function will return the values `25, 35, 45...`. The value of `startFr
 # J
 # K
 # L
+## Level Layout
+Level layouts determine how the level/milestone buttons are placed on the skill menu. The allowed values are `"snake"` (default), `"star"`, and `"line"`.
+
+* Snake: Recommended for skills with max level **40 or higher.**
+* Star: Recommended for skills with max level **20-40.** Picking a max level value that is a multiple of 5 is ideal.
+* Line: Recommended for skills with max level **20 or lower.**
+
+![](https://github.com/poscard8/peritia/blob/main/images/snake_layout.png)
+![](https://github.com/poscard8/peritia/blob/main/images/star_layout.png)
+![](https://github.com/poscard8/peritia/blob/main/images/line_layout.png)
+
 # M
 # N
 # O
