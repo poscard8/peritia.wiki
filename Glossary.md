@@ -110,8 +110,20 @@ Here is Chest Luck in action:
 <img src="https://github.com/poscard8/peritia/blob/main/images/chest_luck.png" width="400" alt="">
 <img src="https://github.com/poscard8/peritia/blob/main/images/chest_luck_2.png" width="400" alt="">
 
+***
+## Crit Damage
+Crit Damage is the attribute that determines how much damage the player will deal by critical hits.
+
+A value of `n` would result in a `(100 + n)%` multiplier, meaning that critical hits will deal `n%` more damage than regular hits. Since critical hits deal **50%** more damage in vanilla, the default value of Crit Damage is **50.**
+
 # D
 # E
+## Extra Crit Chance
+This is an attribute that allows players to deal critical hits when they are not supposed to.
+
+A value of `n` grants a `n%` chance to convert non-critical hits to critical hits.
+
+**Note:** High values _(closer to 100)_ of this attribute will make the Minecraft combat less skill-based as it will make manually hitting criticals less rewarding. Therefore it is recommended to keep the value of this attribute low.
 # F
 # G
 # H
