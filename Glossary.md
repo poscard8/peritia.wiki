@@ -2,14 +2,87 @@
 ## At Function
 At functions define the levels/numbers something is at. They can return a single integer or multiple integers. They have 6 types:
 
-**Single**
+### Single
 
 This function returns a single integer and is written as shown:
 
 ```json
 {
   "at": 17
-}```
+}
+```
+In this case, `17` is our at function. Note that this is an integer and **not** a string. If we define a reward here, that reward will only be available at level 17.
+
+### From
+
+This function returns all the integers equal to or greater than our input integer. Written as follows:
+
+```json
+{
+  "at": "30->"
+}
+```
+In this case, `"30->"` is our at function. If we define a reward here, that reward will be available at levels 30 or higher. So our input number is included.
+
+### To
+
+This function returns all the integers equal to or less than our input integer. Written as follows:
+
+```json
+{
+  "at": "->30"
+}
+```
+In this case, `"->30"` is our at function. If we define a reward here, that reward will be available at levels 30 or lower. Our input number is included.
+
+### Range
+
+This function returns all the integers in a certain range.
+
+```json
+{
+  "at": "20->40"
+}
+```
+If we define a reward here, that reward will be available between levels 20 and 40. 20 and 40 are included.
+
+### List
+
+This function returns all the integers in a given list.
+
+```json
+{
+  "at": [3, 5, 7, 10]
+}
+```
+All elements of the JSON array should be integers. This function works very similar to the single function, but has multiple numbers.
+
+### Periodic
+
+This function returns all the integers that can be written as `ax+b` where `a` is the period and `b` is the offset. Written as follows:
+
+```json
+{
+  "at": {
+    "period": 10,
+    "offset": 5
+  }
+}
+```
+Period can be any positive integer and offset can be any integer between `-(a-1) < b < a-1`. This function will return the integers `-5, 5, 15, 25, 35...`
+
+However, we can add a `startFrom` option which acts as a lower boundary.
+
+```json
+{
+  "at": {
+    "period": 10,
+    "offset": 5,
+    "startFrom": 25
+  }
+}
+```
+Now, this function will return the values `25, 35, 45...`. The value of `startFrom` is included but it does not have to be an integer this function returns. Passing `20` would return the same values.
 
 # B
 # C
