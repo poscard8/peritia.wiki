@@ -102,6 +102,72 @@ Now, this function will return the values `25, 35, 45...`. The value of `startFr
 # Q
 # R
 # S
+## Skill Function
+Skill functions define skills. They are written as strings and are used in commands and XP sources.
+
+**Single**
+
+This function returns a single skill. Written as follows:
+
+```json
+{
+  "skill": "poscardsskills:mining"
+}
+```
+`/skill add SomePlayer poscardsskills:mining 3 level`
+
+This function will return the Mining skill. If the namespace is `minecraft` or `poscardsskills` and the mod Poscard's Skills is loaded, you can skip it entirely.
+
+```json
+{
+  "skill": "mining"
+}
+```
+`/skill add SomePlayer mining 3 level`
+
+**Double**
+
+This function returns **two** skills. Written as follows:
+
+```json
+{
+  "skill": "poscardsskills:mining,poscardsskills:combat"
+}
+```
+`/skill add SomePlayer mining,combat 67 xp`
+
+The `,` between skill keys is important. The 2 skills cannot be the same.
+
+This function will return the Mining skill and the Combat skill.
+
+**All**
+
+This function returns **all** skills. Self-explanatory.
+
+```json
+{
+  "skill": "all"
+}
+```
+`/skill add SomePlayer all 10 xp`
+
+**Special**
+
+These functions return different skills depending on the context. The only special skill functions are:
+* Highest `highest`: The skill the player has the most weight on. _(Weight = Total XP * Skill Weight Multiplier)_
+* Lowest `lowest`: The skill the player has the least weight on.
+* Median `median`: The median skill when the skills are sorted based on weight.
+* Random `random`: A random skill.
+
+Highest, lowest, and median functions are **not** recommended for XP sources.
+
+```json
+{
+  "skill": "random"
+}
+```
+`/skill add SomePlayer lowest 2 level`
+
 # T
 # U
 # V
