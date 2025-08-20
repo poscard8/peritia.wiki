@@ -1,1 +1,1 @@
-Welcome to the Peritia wiki!
+Welcome to the Peritia wiki! (WORK IN PROGRESS)
