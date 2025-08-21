@@ -482,6 +482,7 @@ Text rewards do not do anything but display a text on the skill menu. It can be 
 
 Start by creating your text with [this website](https://misode.github.io/text-component/) by Misode. The options `String`, `Block`, `Entity`, `List` are not supported. After you create your text, copy the generated JSON object at the bottom-right corner. An example is shown below.
 
+_(Peritia 1.3.0+)_
 ```json
 {
   "text": "Nuke Powder",
