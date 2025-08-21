@@ -179,6 +179,43 @@ We have 3 hints inside of this JSON array. These are the result texts:
 `"hint.poscardsskills.village_chests"` had a translation in the `en_us.json` file, therefore it is translated. `"sneaky golem"` is not translated as it did not have a translation.
 
 # I
+## Item Reward
+Item rewards give players items when claimed. The format is shown below:
+
+_(Peritia 1.3.0+)_
+```json
+{
+  "at": 5,
+  "item": "poscardsskills:golden_rune",
+  "count": 3,
+  "nbt": {}
+}
+```
+* `at`: Takes an [At Function](https://github.com/poscard8/peritia/wiki/Glossary/#at-function). In this case, this reward is only available at level 5.
+* `item`: Takes an item key. Vanilla item keys start with `minecraft:`. _(Example:_ `minecraft:iron_ingot`_)_
+* `count`: The count of the given item. Default value is `1`.
+* `nbt`: The additional data _(durability, enchantments, custom things, etc.)_ of the given item. This is an optional parameter.
+
+This reward will give 3 Golden Runes to the player.
+
+Another example:
+
+```json
+{
+  "at": [15, 20],
+  "item": "minecraft:enchanted_book",
+  "nbt": {
+    "StoredEnchantments": [
+      {
+        "id": "minecraft:sharpness",
+        "lvl": 4
+      }
+    ]
+  }
+}
+```
+This reward will give a single Sharpness IV book.
+
 # J
 # K
 # L
