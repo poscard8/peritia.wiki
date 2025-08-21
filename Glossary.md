@@ -69,7 +69,7 @@ This function returns all the integers that can be written as `ax+b` where `a` i
   }
 }
 ```
-Period can be any positive integer and offset can be any integer between `-(a - 1) < b < a - 1`. This function will return the integers `-5, 5, 15, 25, 35...`
+Period can be any positive integer and offset can be any integer between `-(a - 1) < b < a - 1`. Default value of offset is `0`. This function will return the integers `-5, 5, 15, 25, 35...`
 
 However, we can add a `startFrom` option which acts as a lower boundary.
 
@@ -118,6 +118,19 @@ A value of `n` would result in a `(100 + n)%` multiplier, meaning that critical 
 
 # D
 # E
+## Experience Reward
+This reward gives players Minecraft XP _(green orbs)_, **not** Skill XP. The format is simple:
+
+```json
+{
+  "at": "11->25",
+  "xp": 10
+}
+```
+* `at`: Takes an [At Function](https://github.com/poscard8/peritia/wiki/Glossary/#at-function). In this case, the reward is available between levels 11-25.
+* `xp`: The amount of experience points.
+
+***
 ## Extra Crit Chance
 This is an attribute that allows players to deal critical hits when they are not supposed to.
 
@@ -187,14 +200,13 @@ _(Peritia 1.3.0+)_
 {
   "at": 5,
   "item": "poscardsskills:golden_rune",
-  "count": 3,
-  "nbt": {}
+  "count": 3
 }
 ```
-* `at`: Takes an [At Function](https://github.com/poscard8/peritia/wiki/Glossary/#at-function). In this case, this reward is only available at level 5.
+* `at`: Takes an [At Function](https://github.com/poscard8/peritia/wiki/Glossary/#at-function). In this case, the reward is only available at level 5.
 * `item`: Takes an item key. Vanilla item keys start with `minecraft:`. _(Example:_ `minecraft:iron_ingot`_)_
 * `count`: The count of the given item. Default value is `1`.
-* `nbt`: The additional data _(durability, enchantments, custom things, etc.)_ of the given item. This is an optional parameter.
+* `nbt`: The additional data _(durability, enchantments, custom things, etc.)_ of the given item. This is an optional parameter, redundant for most items.
 
 This reward will give 3 Golden Runes to the player.
 
@@ -332,6 +344,44 @@ This represents a size of `256x212`. Pay attention to put `,` in the middle and 
 
 # Q
 # R
+## Reward
+Skills can have rewards, which have 3 types:
+* [Item Reward](https://github.com/poscard8/peritia/wiki/Glossary/#item-reward): Gives items to the player.
+* [Experience Reward](https://github.com/poscard8/peritia/wiki/Glossary/#experience-reward): Gives experience to the player.
+* [Text Reward](https://github.com/poscard8/peritia/wiki/Glossary/#text-reward): Does not do anything but displays a text.
+
+### Multiple Rewards
+Rewards are not used by themselves but rather in a JSON array. Example usage:
+
+```json
+{
+  "rewards": [
+    {
+      "at": 5,
+      "item": "poscardsskills:golden_rune",
+      "count": 3
+    },
+    {
+      "at": "11->25",
+      "xp": 10
+    },
+    {
+      "at": {
+        "period": 4
+      },
+      "text": "Nuke Powder",
+      "color": "dark_blue",
+      "italic": true,
+      "underlined": true,
+      "obfuscated": false
+    }
+  ]
+}
+```
+
+
+
+
 # S
 ## Skill Function
 Skill functions define skills. They are written as strings and are used in commands and XP sources.
@@ -424,6 +474,39 @@ After you create your text, you can copy the JSON object at the bottom-right cor
 `Text` option creates **untranslatable** texts while `Translate` option creates **translatable** texts.
 * Translatable: Translated into different languages as long as the translation is written on the language file. _(Item names, Block names, etc.)_
 * Untranslatable: Not translated into different languages. _(Player names)_
+***
+## Text Reward
+See: [Text](https://github.com/poscard8/peritia/wiki/Glossary/#text)
+
+Text rewards do not do anything but display a text on the skill menu. It can be used for utility purposes.
+
+Start by creating your text with [this website](https://misode.github.io/text-component/) by Misode. The options `String`, `Block`, `Entity`, `List` are not supported. After you create your text, copy the generated JSON object at the bottom-right corner. An example is shown below.
+
+```json
+{
+  "text": "Nuke Powder",
+  "color": "dark_blue",
+  "italic": true,
+  "underlined": true,
+  "obfuscated": false
+}
+```
+Now, add an [At Function](https://github.com/poscard8/peritia/wiki/Glossary/#at-function) to this JSON object.
+
+```json
+{
+  "at": {
+    "period": 4
+  },
+  "text": "Nuke Powder",
+  "color": "dark_blue",
+  "italic": true,
+  "underlined": true,
+  "obfuscated": false
+}
+```
+We're done. This is a text reward available at every 4th level.
+
 
 # U
 # V
