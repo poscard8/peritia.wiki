@@ -168,6 +168,19 @@ This returns all xp sources of a specific type. _(peritia:block, peritia:entity,
 `peritia:block` is our type key, `$` is there to specify that this is a type-based function.
 
 # E
+## Entity Input
+Entity inputs are filters for entities and are written as strings. Two examples are shown below:
+
+```json
+{
+  "input": "minecraft:creeper"
+},
+{
+  "input": "#minecraft:raiders"
+}
+```
+The first input only accepts entities of a specific type: Creeper. The second one is a tag and accepts all entities in the tag `minecraft:raiders`. Don't forget the `#` when using tags.
+***
 ## Experience Reward
 This reward gives players Minecraft XP _(green orbs)_, **not** Skill XP. The format is simple:
 
@@ -242,6 +255,20 @@ We have 3 hints inside of this JSON array. These are the result texts:
 `"hint.poscardsskills.village_chests"` had a translation in the `en_us.json` file, therefore it is translated. `"sneaky golem"` is not translated as it did not have a translation.
 
 # I
+## Item Input
+Item inputs are filters for items and are written as strings. Two examples are shown below:
+
+```json
+{
+  "input": "minecraft:iron_sword"
+},
+{
+  "input": "#minecraft:swords"
+}
+```
+The first input only accepts a single item: Iron Sword. The second one is a tag and accepts all items in the tag `minecraft:swords`. Don't forget the `#` when using tags.
+
+***
 ## Item Lock
 Item locks make certain items unusable if the player has not met the skill requirements. Example usage is shown below. Let's say this item lock is used for the Mining skill.
 
@@ -624,6 +651,19 @@ This tests **all** of the given requisites, not just a single one. The player ha
 Example: `"all,10"` makes `"any,10"` redundant. If you have all skills at level 10, then you have 1 or more skill at level 10.
 `"any,30"` makes `"any,10"` redundant. If you have a skill at level 30 or above, then you have a skill at level 10 or above.
 
+***
+## Structure Input
+Structure inputs filter structures and are written as strings. Examples are shown below:
+
+```json
+{
+  "input": "minecraft:fortress"
+},
+{
+  "input": "#minecraft:village"
+}
+```
+The first input only accepts structures of a specific type: Nether Fortress. The second one is a tag and accepts all structures in the tag `minecraft:village`. Don't forget the `#` when using tags.
 
 # T
 ## Text
@@ -721,10 +761,6 @@ This returns all xp sources related to the given skill. Example usage:
 Returns all xp sources. Example usage:
 
 `/peritia xp_source discover SomePlayer all`
-
-
-
-
 
 # Y
 # Z
