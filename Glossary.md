@@ -154,6 +154,19 @@ Crit Damage is the attribute that determines how much damage the player will dea
 A value of `n` would result in a `(100 + n)%` multiplier, meaning that critical hits will deal `n%` more damage than regular hits. Since critical hits deal **50%** more damage in vanilla, the default value of Crit Damage is **50.**
 
 # D
+## Data XP Source Function
+See: [XP Source Function](https://github.com/poscard8/peritia/wiki/Glossary/#xp-source-function)
+
+Data xp source functions are similar to regular ones, but they only return data xp sources. They are only used in commands, more specifically `/peritia xp_source reset`. They have 4 types, 3 of which are written the same with regular xp source functions. The 4th one is explained below.
+
+**Type Based**
+
+This returns all xp sources of a specific type. _(peritia:block, peritia:entity, etc.)_
+
+`/peritia xp_source reset SomePlayer $peritia:block`
+
+`peritia:block` is our type key, `$` is there to specify that this is a type-based function.
+
 # E
 ## Experience Reward
 This reward gives players Minecraft XP _(green orbs)_, **not** Skill XP. The format is simple:
@@ -684,5 +697,34 @@ Suppose `n = 32` and `m = 20`. The calculated XP value will be `26.4`, which wil
 
 
 # X
+## XP Source Function
+XP source functions are similar to [skill functions](https://github.com/poscard8/peritia/wiki/Glossary/#skill-function), but return a set of xp sources instead. They are only used in commands and have 3 types:
+
+**Single**
+
+This returns a single xp source by it's key. Example usage:
+
+`/peritia xp_source cover SomePlayer poscardsskills:mining/mineral`
+
+`poscardsskills:mining/mineral` is the key of our xp source.
+
+**Skill Based**
+
+This returns all xp sources related to the given skill. Example usage:
+
+`/peritia xp_source discover SomePlayer #poscardsskills:mining`
+
+`poscardsskills:mining` is the skill key, and the `#` is there to specify that this is a skill key instead of a xp source key.
+
+**All**
+
+Returns all xp sources. Example usage:
+
+`/peritia xp_source discover SomePlayer all`
+
+
+
+
+
 # Y
 # Z
