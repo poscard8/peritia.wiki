@@ -85,6 +85,62 @@ However, we can add a `startFrom` option which acts as a lower boundary.
 Now, this function will return the values `25, 35, 45...`. The value of `startFrom` is included but it does not have to be an integer this function returns. Passing `20` would return the same values.
 
 # B
+## Block Input
+Block inputs are filters for blocks and have three types:
+
+**Single**
+
+This one accepts a single block.
+
+```json
+{
+  "input": "minecraft:stone"
+}
+```
+
+**Tag**
+
+This one accepts all blocks in a given block tag.
+
+```json
+{
+  "input": "#minecraft:logs_that_burn"
+}
+```
+
+**Advanced**
+
+This one also accepts a single block but also check the block's properties. 
+
+Some blocks have properties like direction, age, powered, etc. All of these can be serialized as strings. An example block input is as follows:
+
+```json
+{
+  "input": {
+    "block": "minecraft:carrots",
+    "properties": [
+      "age=7"
+    ]
+  }
+}
+```
+Carrots have an `age` property which goes from 0 to 7. 7 means fully grown. In this case, only fully grown carrots are accepted.
+
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/property.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/property_2.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/property_3.png" width="400" alt="">
+
+An xp source uses this block input, and only works when the carrots are fully grown.
+
+To invert a property test, simply add `!` at the beginning.
+
+`"age=7"` -> `"!age=7"`
+
+If we did it like this, only premature carrots would give xp.
+
+**Note:** If a property is not included in a block input, its value will be ignored.
+
+
 # C
 ## Chest Luck
 Chest luck is an attribute that allows players to gain additional loot from loot chests _(shipwreck chests, village chests, etc.)_. It does not work on player-made chests.
@@ -473,6 +529,47 @@ This represents a size of `256x212`. Pay attention to put `,` in the middle and 
 
 # Q
 # R
+## Resource Input
+Resource inputs can filter resources like advancements, recipes, etc. They have 2 types:
+
+**Single**
+
+This one accepts a single key. An example is shown below.
+
+```json
+{
+  "input": "minecraft:iron_ingot_from_smelting_iron_ore",
+}
+```
+`"minecraft:iron_ingot_from_smelting_iron_ore"` is a recipe key, and this input only accepts this recipe.
+
+**Advanced**
+
+Advanced resource inputs have 2 parameters: `modId` and `contains`. Both are mandatory and take strings.
+
+```json
+{
+  "modId": "poscardsskills"
+}
+```
+This one accepts any resource with the namespace `poscardsskills`.
+
+```json
+{
+  "contains": "story"
+}
+```
+This one accepts any resource that contains the string `"story"` in its path. _(path is the part after _`:`_)_
+
+```json
+{
+  "modId": "poscardsskills",
+  "contains": "story"
+}
+```
+This one accepts any resource with the namespace `poscardsskills` that contains the string `"story"` in its path. **Both** conditions need to be met.
+
+***
 ## Reward
 Skills can have rewards, which have 3 types:
 * [Item Reward](https://github.com/poscard8/peritia/wiki/Glossary/#item-reward): Gives items to the player.
