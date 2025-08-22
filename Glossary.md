@@ -107,8 +107,45 @@ This process is explained -in a simpler way- in the profile menu.
 
 Here is Chest Luck in action:
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/chest_luck.png" width="400" alt="">
-<img src="https://github.com/poscard8/peritia/blob/main/images/chest_luck_2.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/chest_luck.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/chest_luck_2.png" width="400" alt="">
+
+***
+## Conditions
+Conditions determine whether a recipe/advancement/etc. should be loaded. Peritia resources also support conditions.
+
+See the [Forge wiki](https://docs.minecraftforge.net/en/1.20.x/resources/server/conditional/#conditionally-loaded-data) for more info.
+
+***
+## Config Condition
+See: [Conditions](https://github.com/poscard8/peritia/wiki/Glossary/#conditions)
+
+Peritia adds a new condition type that is based on config values. Config conditions have 2 requirements:
+* The config value has to be a **boolean.**
+* The config value has to be based on the **server.**
+
+Example usage (in a JSON array):
+
+```json
+{
+  "conditions": [
+    {
+      "type": "peritia:config",
+      "config": "poscardsskills:hasMiningSkill"
+    },
+    {
+      "type": "peritia:config",
+      "config": "poscardsskills:hasCombatSkill",
+      "invert": true
+    }
+  ]
+}
+```
+`"peritia:config"` is the type, it is a constant. `"poscardsskills"` is the mod ID, `"hasMiningSkill"` and `"hasCombatSkills"` are config IDs. So, the format for configs is `"<mod ID>:<config ID>"`.
+
+Although you could use a `"forge:not"` condition to wrap it, this condition also supports an `"invert"` parameter, which is self-explanatory.
+
+For these example conditions to be met, Mining should be loaded **and** Combat should not be loaded.
 
 ***
 ## Crit Damage
@@ -156,7 +193,7 @@ A hint is a simplified form of a text. It can be written in 2 forms: String and 
 ```
 This is formatted just like a regular text and will return this text:
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/text.png" height="80" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/text.png" height="80" alt="">
 
 Now, here's a string example:
 
@@ -167,7 +204,7 @@ Now, here's a string example:
 ```
 This will result in a translatable and gray text with no additional formatting.
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/text_2.png" height="80" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/text_2.png" height="80" alt="">
 
 ### Multiple Hints
 Hints are not used by themselves. An array of hints are used to make a description. The formatting is as follows:
@@ -187,11 +224,63 @@ Hints are not used by themselves. An array of hints are used to make a descripti
 ```
 We have 3 hints inside of this JSON array. These are the result texts:
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/hints.png" height="160" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/hints.png" height="152" alt="">
 
 `"hint.poscardsskills.village_chests"` had a translation in the `en_us.json` file, therefore it is translated. `"sneaky golem"` is not translated as it did not have a translation.
 
 # I
+## Item Lock
+Item locks make certain items unusable if the player has not met the skill requirements. Example usage is shown below. Let's say this item lock is used for the Mining skill.
+
+```json
+{
+  "itemLock": "minecraft:iron_pickaxe,30"
+}
+```
+The format is `"<item key>,<skill level>"`. In this case, Iron Pickaxe is locked behind Mining 30. If the player doesn't have Mining 30, they will not be able to break blocks or hit mobs with an Iron pickaxe.
+
+**Note:** Item locks only properly work for tools and weapons.
+
+**Note:** Multiple skills can have item locks for the same item.
+
+Item locks also support [conditions](https://github.com/poscard8/peritia/wiki/Glossary/#conditions). An example is shown below:
+
+```json
+{
+  "itemLock": {
+    "lock": "minecraft:netherite_pickaxe,40",
+    "conditions": [
+      {
+        "type": "peritia:config",
+        "config": "poscardsskills:lockNetheriteGear"
+      }
+    ]
+  }
+}
+```
+`"lock"` takes the basic string form of the item lock, `"conditions"` takes an array of conditions. In this case, Netherite Pickaxe is only locked if `lockNetheriteGear` is true.
+
+### Multiple Item Locks
+Item locks are always used in a JSON array. Example usage is shown below.
+
+```json
+{
+  "itemLocks": [
+    "minecraft:iron_pickaxe,30",
+    {
+      "lock": "minecraft:netherite_pickaxe,40",
+      "conditions": [
+        {
+          "type": "peritia:config",
+          "config": "poscardsskills:lockNetheriteGear"
+        }
+      ]
+    }
+  ]
+}
+```
+
+***
 ## Item Reward
 Item rewards give players items when claimed. The format is shown below:
 
@@ -238,9 +327,9 @@ Level layouts determine how the level/milestone buttons are placed on the skill 
 * Star: Recommended for skills with max level **20-40.** Picking a max level value that is a multiple of 5 is ideal.
 * Line: Recommended for skills with max level **20 or lower.**
 
-<img src="https://github.com/poscard8/peritia/blob/main/images/snake_layout.png" width="400" alt="">
-<img src="https://github.com/poscard8/peritia/blob/main/images/star_layout.png" width="400" alt="">
-<img src="https://github.com/poscard8/peritia/blob/main/images/line_layout.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/snake_layout.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/star_layout.png" width="400" alt="">
+<img src="https://github.com/poscard8/peritia/blob/1.20.1/images/line_layout.png" width="400" alt="">
 
 Example usage:
 
@@ -452,7 +541,7 @@ Highest, lowest, and median functions are **not** recommended for XP sources.
 ## Skill Position
 Skills are registered to a 9x3 grid. The axes are shown below. Green spots are occupied by Poscard's Skills.
 
-![](https://github.com/poscard8/peritia/blob/main/images/skill_position.png)
+![](https://github.com/poscard8/peritia/blob/1.20.1/images/skill_position.png)
 
 Skill positions are written as strings.
 
@@ -463,7 +552,7 @@ Skill positions are written as strings.
 ```
 This would place the skill at the yellow spot.
 
-![](https://github.com/poscard8/peritia/blob/main/images/skill_position_2.png)
+![](https://github.com/poscard8/peritia/blob/1.20.1/images/skill_position_2.png)
 
 # T
 ## Text
@@ -511,6 +600,21 @@ We're done. This is a text reward available at every 4th level.
 
 # U
 # V
+## Visibility
+Visibility determines whether an XP source is shown or hidden on the given encyclopedia. It has 3 values:
+
+* Default `"default"`: Shows the XP source if the player has discovered it or is in Creative mode.
+* Show `"show"`: Always shows the XP source.
+* Hide `"hide"`: Always hides the XP source.
+
+Example usage:
+
+```json
+{
+  "visibility": "show"
+}
+```
+
 # W
 ## Wisdom
 Wisdom is an attribute that makes players gain more skill XP. 
