@@ -554,6 +554,64 @@ This would place the skill at the yellow spot.
 
 ![](https://github.com/poscard8/peritia/blob/1.20.1/images/skill_position_2.png)
 
+***
+## Skill Requisite
+Skill requisites test whether the player has met a skill requirement or not. They have 3 types which all follow a simple string format: `"<skill key>,<level>"`.
+
+**Any**
+
+For this requisite, you pass `any` as the skill key. Example usage:
+
+```json
+{
+  "requisite": "any,10"
+}
+```
+This tests if the player has **any skill** at level 10 or above.
+
+**All**
+
+The skill key for this is `all`. Example usage:
+
+```json
+{
+  "requisite": "all,10"
+}
+```
+This tests if the player has **all skills** at level 10 or above.
+
+**Single Skill**
+
+This one checks a single skill. Example usage:
+
+```json
+{
+  "requisite": "poscardsskills:social,12"
+}
+```
+This tests if the player has the skill Social `poscardsskills:social` at level 12 or above.
+
+**Note:** If a skill requisite is related to an unloaded skill or there are no loaded skills, the player will always pass it.
+
+### Multiple Skill Requisites
+Skill requisites are often used in JSON arrays. An example is shown:
+
+```json
+{
+  "requires": [
+    "poscardsskills:social,12"
+    "any,20"
+  ]
+}
+```
+This tests **all** of the given requisites, not just a single one. The player has to have a skill at level 20 or above **and** Social at 12 or above to pass these.
+
+**Note:** If the existing requisites make another requisite redundant, the redundant one will not be loaded.
+
+Example: `"all,10"` makes `"any,10"` redundant. If you have all skills at level 10, then you have 1 or more skill at level 10.
+`"any,30"` makes `"any,10"` redundant. If you have a skill at level 30 or above, then you have a skill at level 10 or above.
+
+
 # T
 ## Text
 Texts are used everywhere in Peritia and creators can create custom texts with JSON.
